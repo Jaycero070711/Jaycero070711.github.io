@@ -1,0 +1,66 @@
+body {
+    background-image: url('https://wallpaperaccess.com/full/1785691.jpg');
+    background-size: cover;
+    background-position: center 0px;
+}
+li{
+    color:white;
+    text-shadow:10px 10px 3px blue;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid white;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 10px;
+    text-align: center;
+}
+
+th,table,th, td {
+    background-color: turquoise;
+    text-align: center;
+    font-size: 30px;
+
+}
+p {
+    color: orangered;
+    font-size: 30px;
+    text-align: center;
+    background-color:honeydew;
+}
+h1,h2{
+    color:mistyrose;
+    font-size: 40px;
+    text-align: center;
+    background-color: springgreen;
+}
+nav{
+    text-align: center;
+    background-color: white;
+    color: black;
+    font-size: 30px;
+    position:fixed;
+    top:5px;
+}
+nav:hover{
+    background-color: greenyellow;
+}
+p:hover{
+    background-color: peachpuff; 
+}
+
+
+*{
+  font-family: "Bitcount Grid Double", system-ui;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" 0,
+    "CRSV" 0.5,
+    "ELSH" 0,
+    "ELXP" 0;
+}

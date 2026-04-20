@@ -1,0 +1,62 @@
+body {
+    background-image: url('https://photo.16pic.com/00/22/55/16pic_2255856_b.jpg');
+    background-size: cover;
+    background-position: center 0px;
+}
+li{
+    color:lightgreen;
+    text-shadow:10px 10px 3px blue;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid white;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 10px;
+    text-align: center;
+}
+
+th,table,th, td {
+    background-color: #ddd;
+    text-align: center;
+    font-size: 30px;
+
+}
+p {
+    color: aqua;
+    font-size: 30px;
+    text-align: center;
+    background-color:  darkgray;
+}
+h1,h2{
+    color:aqua;
+    font-size: 40px;
+    text-align: center;
+    background-color: grey;
+}
+nav{
+    text-align: center;
+    background-color: white;
+    color: black;
+    font-size: 30px;
+    position:fixed;
+    top:5px;
+}
+nav:hover{
+    background-color: greenyellow;
+}
+p:hover{
+    background-color: indianred;
+}
+
+.saira-stencil-1 {
+  font-family: "Saira Stencil", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}

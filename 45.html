@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+  
+  <head>
+    <meta charset='utf-8'>
+    <title>
+      Soccer Quiz
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+    <link href='style2.css' type='text/css' rel='stylesheet'>
+  </head>
+  
+  <body class="saira-stencil-1">
+    <h3>
+      What's more?
+    </h3>
+    <nav>
+      <a href='index.html'>
+        home page
+      </a>
+      <a href='34.html'>
+        other players'goals
+      </a>
+      <a href="45.html">
+        A Funny Quiz
+      </a>
+    </nav>
+    <div>
+      <label>
+        <b>
+          1. Who was the first champion of World Cup?
+        </b>
+      </label>
+      <br>
+      <input type='radio' name='q1' value='AR' id='q1a1'>
+      Argentina
+      <br>
+      <input type='radio' name='q1' value='IT' id='q1a2'>
+      Uruguay
+      <br>
+      <input type='radio' name='q1' value='CH' id='q1a3'>
+      China
+      <br>
+      <hr>
+      <label>
+        <b>
+          2. How many goals in a match constitute a hat trick?
+        </b>
+      </label>
+      <br>
+      <input type='radio' name='q2' value='AB' id='q2a1'>
+      3
+      <br>
+      <input type='radio' name='q2' value='CD' id='q2a2'>
+      5
+      <br>
+      <input type='radio' name='q2' value='EF' id='q2a3'>
+      7
+      <br>
+      <hr>
+      <label>
+        <b>
+          3. Which club has won the Champions League the most times?
+        </b>
+      </label>
+      <br>
+      <select id='q3'>
+        <option value=''>
+          Please make a selection
+        </option>
+        <option value='lp'>
+          Liverpool
+        </option>
+        <option value='mu'>
+          Man United
+        </option>
+        <option value='rm'>
+          Real madrid
+        </option>
+        <option value='bar'>
+          Barcelona
+        </option>
+      </select>
+      <hr>
+      <label>
+        <b>
+          4.Which country is the birthplace of modern football??
+        </b>
+      </label>
+      <br>
+      <select id='q4'>
+        <option value=''>
+          Please make a selection
+        </option>
+        <option value='fr'>
+          France
+        </option>
+        <option value=cn>
+          China
+        </option>
+        <option value='sa'>
+          Saudi Arab
+        </option>
+        <option value='en'>
+          England
+        </option>
+      </select>
+      <hr>
+      <label>
+        <b>
+          5.Which of the following players have played for Juventus?
+        </b>
+      </label>
+      <br>
+      <input type='checkbox' id='q5a1' value='CR'>
+      Cristiano Ronaldo
+      <br>
+      <input type='checkbox' id='q5a2' value='LM'>
+      Leo Messi
+      <br>
+      <input type='checkbox' id='q5a3' value='kc'>
+      Buffon
+      <br>
+      <input type='checkbox' id='q5a4' value='PD'>
+      Paolo Dybala
+      <br>
+      <hr>
+      <label>
+        <b>
+          6. Which of the following players have not yet retired?
+        </b>
+      </label>
+      <br>
+      <input type='checkbox' id='q6a1' value='JL'>
+      James Rodriguez
+      <br>
+      <input type='checkbox' id='q6a2' value='DM'>
+      Di Maria
+      <br>
+      <input type='checkbox' id='q6a3' value='MA'>
+      Marcelo
+      <br>
+      <input type='checkbox' id='q6a4' value='SR'>
+      Sergio Ramos
+      <br>
+      <hr>
+      <label>
+        <b>
+          7. Write down the full name of the World Cup trophy for the final champion
+          team in Chinese.
+        </b>
+      </label>
+      <br>
+      <input type='text' id='q7'>
+      <hr>
+      <label>
+        <b>
+          8. How many teams are in the Premier League, La Liga, and Serie A??
+        </b>
+      </label>
+      <br>
+      <input type='number' id='q8'>
+      <hr>
+      <label>
+        <b>
+          9.When was the 2010 World Cup final?
+        </b>
+      </label>
+      <br>
+      <input type='date' id='q9'>
+      <hr>
+      <label>
+        <b>
+          10. How many teams are there in the Chinese Super League?(0-30)
+        </b>
+      </label>
+      <br>
+      <input type='range' min='0' max='30' value='15' id='q10' oninput='updateRange()'>
+      <span id='q10value'>
+        15
+      </span>
+      <hr>
+      <button onclick='submitQuiz()'>
+        submit
+      </button>
+      <h3>
+        you got:
+      </h3>
+      <p id='result'>
+      </p>
+      <p id="wrong">
+      </p>
+    </div>
+<script>
+function updateRange() {
+    document.getElementById('q10value').innerText = document.getElementById('q10').value
+}
+
+function submitQuiz() {
+    let score = 0
+    let wrongAnswers = []
+
+    // ✅ 正确答案库
+    const answers = {
+        Q1: "Uruguay",
+        Q2: "3 goals",
+        Q3: "Real Madrid",
+        Q4: "England",
+        Q5: "Cristiano Ronaldo, Buffon, Dybala",
+        Q6: "James Rodriguez, Di Maria, Sergio Ramos",
+        Q7: "dalishenbei",
+        Q8: "20",
+        Q9: "2010-07-11",
+        Q10: "16"
+    }
+
+    if (document.getElementById('q1a2').checked) score++
+    else wrongAnswers.push("Q1")
+
+    if (document.getElementById('q2a1').checked) score++
+    else wrongAnswers.push("Q2")
+
+    let q3 = document.getElementById('q3').value
+    if (q3 === 'rm') score++
+    else wrongAnswers.push("Q3")
+
+    let q4 = document.getElementById('q4').value
+    if (q4 === 'en') score++
+    else wrongAnswers.push("Q4")
+
+    let q5 = []
+    if (document.getElementById('q5a1').checked) q5.push('CR')
+    if (document.getElementById('q5a3').checked) q5.push('kc')
+    if (document.getElementById('q5a4').checked) q5.push('PD')
+    if (q5.length === 3 && q5.includes('CR') && q5.includes('kc') && q5.includes('PD')) score++
+    else wrongAnswers.push("Q5")
+
+    let q6 = []
+    if (document.getElementById('q6a1').checked) q6.push('JL')
+    if (document.getElementById('q6a2').checked) q6.push('DM')
+    if (document.getElementById('q6a4').checked) q6.push('SR')
+    if (q6.length === 3 && q6.includes('JL') && q6.includes('DM') && q6.includes('SR')) score++
+    else wrongAnswers.push("Q6")
+
+    let q7 = document.getElementById('q7').value.trim().toLowerCase()
+    if (q7 === 'dalishenbei') score++
+    else wrongAnswers.push("Q7")
+
+    let q8 = parseInt(document.getElementById('q8').value)
+    if (q8 === 20) score++
+    else wrongAnswers.push("Q8")
+
+    let q9 = document.getElementById('q9').value
+    if (q9 === '2010-07-11') score++
+    else wrongAnswers.push("Q9")
+
+    let q10 = parseInt(document.getElementById('q10').value)
+    if (q10 == 16) score++
+    else wrongAnswers.push("Q10")
+
+    document.getElementById('result').innerText = 'You got: ' + score + ' / 10'
+
+    if (wrongAnswers.length > 0) {
+        let message = "Wrong questions:\n"
+        wrongAnswers.forEach(q => {
+            message += q + " → Correct answer: " + answers[q] + "\n"
+        })
+        document.getElementById('wrong').innerText = message
+    } else {
+        document.getElementById('wrong').innerText = 'All correct! '
+    }
+}
+</script>
+  </body>
+
+</html>

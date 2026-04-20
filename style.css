@@ -1,0 +1,56 @@
+body {
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5HolDJTJ1v7GyRpJLy_-QzLJHCAndpBMe-A&s');
+    background-size: cover;
+    background-position: center 0px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid white;
+}
+
+th, td {
+    border: 1px solid white;
+    padding: 10px;
+    text-align: center;
+}
+
+th,table,th, td {
+    background-color: #ddd;
+    text-align: center;
+    font-size: 30px;
+
+}
+p {
+    color: orangered;
+    font-size: 30px;
+    text-align: center;
+    background-color:  darkgray;
+}
+h1,h2{
+    color:aqua;
+    font-size: 40px;
+    text-align: center;
+    background-color: grey;
+}
+nav{
+    text-align: center;
+    background-color: white;
+    color: black;
+    font-size: 30px;
+    top:5px;
+}
+nav:hover{
+    background-color: greenyellow;
+}
+p:hover{
+    background-color: white;
+}
+
+
+*{
+  font-family: "Playwrite IE", cursive;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
